@@ -1,998 +1,263 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>David Wu, MD, PhD</title>
-    <meta name="description"
-        content="David Wu, MD, PhD - Dermatology Resident at Harvard, UCSF MD-PhD, researcher in clinical AI and medical decision-making.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600&family=Lato:wght@300;400;700&family=Montserrat:wght@400;600&family=Lora:wght@400;600&family=Merriweather+Sans:wght@300;400&family=Raleway:wght@400;600&family=Roboto:wght@300;400&display=swap"
-        rel="stylesheet">
-    <style>
-        :root {
-            /* Classic Theme (Default) */
-            --font-heading: 'Cormorant Garamond', Georgia, serif;
-            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --bg-primary: #fafafa;
-            --bg-secondary: #ffffff;
-            --bg-accent: #f5f5f5;
-            --text-primary: #1a1a1a;
-            --text-secondary: #4a4a4a;
-            --text-muted: #6b6b6b;
-            --accent: #2c5282;
-            --accent-hover: #1a365d;
-            --border: #e8e8e8;
-            --border-accent: #2c5282;
-            --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-            --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.08);
-            --radius: 8px;
-            --transition: 0.2s ease;
-        }
-
-        [data-theme="modern"] {
-            --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --bg-primary: #ffffff;
-            --bg-secondary: #ffffff;
-            --bg-accent: #f8fafc;
-            --text-primary: #0f172a;
-            --text-secondary: #334155;
-            --text-muted: #64748b;
-            --accent: #0ea5e9;
-            --accent-hover: #0284c7;
-            --border: #e2e8f0;
-            --border-accent: #0ea5e9;
-            --shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-            --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.1);
-            --radius: 12px;
-        }
-
-        [data-theme="warm"] {
-            --font-heading: 'Cormorant Garamond', Georgia, serif;
-            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --bg-primary: #fdfbf7;
-            --bg-secondary: #ffffff;
-            --bg-accent: #faf6ef;
-            --text-primary: #2d2a24;
-            --text-secondary: #5c574c;
-            --text-muted: #8a857a;
-            --accent: #a16207;
-            --accent-hover: #854d0e;
-            --border: #e8e4db;
-            --border-accent: #a16207;
-            --shadow: 0 1px 3px rgba(45, 42, 36, 0.04);
-            --shadow-hover: 0 4px 12px rgba(45, 42, 36, 0.08);
-            --radius: 6px;
-        }
-
-        [data-theme="minimal"] {
-            --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --bg-primary: #ffffff;
-            --bg-secondary: #ffffff;
-            --bg-accent: #fafafa;
-            --text-primary: #171717;
-            --text-secondary: #404040;
-            --text-muted: #737373;
-            --accent: #171717;
-            --accent-hover: #404040;
-            --border: #e5e5e5;
-            --border-accent: #171717;
-            --shadow: none;
-            --shadow-hover: none;
-            --radius: 0;
-        }
-
-        [data-theme="sage"] {
-            --font-heading: 'Cormorant Garamond', Georgia, serif;
-            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --bg-primary: #f8faf8;
-            --bg-secondary: #ffffff;
-            --bg-accent: #f0f5f0;
-            --text-primary: #1c2a1c;
-            --text-secondary: #3d4f3d;
-            --text-muted: #5f735f;
-            --accent: #4a7c59;
-            --accent-hover: #3d6649;
-            --border: #dce4dc;
-            --border-accent: #4a7c59;
-            --shadow: 0 1px 3px rgba(28, 42, 28, 0.04);
-            --shadow-hover: 0 4px 12px rgba(28, 42, 28, 0.08);
-            --radius: 10px;
-        }
-
-        [data-theme="rose"] {
-            --font-heading: 'Cormorant Garamond', Georgia, serif;
-            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --bg-primary: #fdfafb;
-            --bg-secondary: #ffffff;
-            --bg-accent: #faf5f7;
-            --text-primary: #2d1f24;
-            --text-secondary: #594349;
-            --text-muted: #8a7278;
-            --accent: #b4637a;
-            --accent-hover: #9a4d63;
-            --border: #f0e4e8;
-            --border-accent: #b4637a;
-            --shadow: 0 1px 3px rgba(180, 99, 122, 0.06);
-            --shadow-hover: 0 4px 12px rgba(180, 99, 122, 0.12);
-            --radius: 10px;
-        }
-
-        [data-theme="ocean"] {
-            --font-heading: 'Cormorant Garamond', Georgia, serif;
-            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --bg-primary: #f7fafa;
-            --bg-secondary: #ffffff;
-            --bg-accent: #eef5f5;
-            --text-primary: #1a2c2c;
-            --text-secondary: #3a5454;
-            --text-muted: #5a7878;
-            --accent: #287171;
-            --accent-hover: #1e5a5a;
-            --border: #d8e6e6;
-            --border-accent: #287171;
-            --shadow: 0 1px 3px rgba(40, 113, 113, 0.05);
-            --shadow-hover: 0 4px 12px rgba(40, 113, 113, 0.1);
-            --radius: 8px;
-        }
-
-        [data-theme="lavender"] {
-            --font-heading: 'Cormorant Garamond', Georgia, serif;
-            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --bg-primary: #faf9fc;
-            --bg-secondary: #ffffff;
-            --bg-accent: #f4f2f8;
-            --text-primary: #2a2433;
-            --text-secondary: #4d4359;
-            --text-muted: #756a82;
-            --accent: #7c6b9e;
-            --accent-hover: #655688;
-            --border: #e6e1ed;
-            --border-accent: #7c6b9e;
-            --shadow: 0 1px 3px rgba(124, 107, 158, 0.05);
-            --shadow-hover: 0 4px 12px rgba(124, 107, 158, 0.1);
-            --radius: 10px;
-        }
-
-        [data-theme="sand"] {
-            --font-heading: 'Cormorant Garamond', Georgia, serif;
-            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --bg-primary: #faf9f6;
-            --bg-secondary: #ffffff;
-            --bg-accent: #f5f3ed;
-            --text-primary: #33302a;
-            --text-secondary: #5c574d;
-            --text-muted: #8a847a;
-            --accent: #9a8b6e;
-            --accent-hover: #7d7059;
-            --border: #e8e4db;
-            --border-accent: #9a8b6e;
-            --shadow: 0 1px 3px rgba(154, 139, 110, 0.05);
-            --shadow-hover: 0 4px 12px rgba(154, 139, 110, 0.1);
-            --radius: 6px;
-        }
-
-        [data-theme="luxe"] {
-            --font-heading: 'Playfair Display', serif;
-            --font-body: 'Lato', sans-serif;
-            --bg-primary: #fdfcf8;
-            --bg-secondary: #ffffff;
-            --bg-accent: #f9f7f0;
-            --text-primary: #2b2b2b;
-            --text-secondary: #525252;
-            --text-muted: #858585;
-            --accent: #d4af37;
-            --accent-hover: #b5952f;
-            --border: #f0ebe0;
-            --border-accent: #d4af37;
-            --shadow: 0 2px 10px rgba(212, 175, 55, 0.08);
-            --shadow-hover: 0 8px 30px rgba(212, 175, 55, 0.15);
-            --radius: 0px;
-        }
-
-        [data-theme="alpine"] {
-            --font-heading: 'Montserrat', sans-serif;
-            --font-body: 'Inter', sans-serif;
-            --bg-primary: #ffffff;
-            --bg-secondary: #ffffff;
-            --bg-accent: #f1f5f9;
-            --text-primary: #0f172a;
-            --text-secondary: #334155;
-            --text-muted: #64748b;
-            --accent: #0f172a;
-            --accent-hover: #334155;
-            --border: #e2e8f0;
-            --border-accent: #0f172a;
-            --shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-            --shadow-hover: 0 4px 6px rgba(15, 23, 42, 0.1);
-            --radius: 4px;
-        }
-
-        [data-theme="ivory"] {
-            --font-heading: 'Lora', serif;
-            --font-body: 'Merriweather Sans', sans-serif;
-            --bg-primary: #fefdfa;
-            --bg-secondary: #ffffff;
-            --bg-accent: #f7f3eb;
-            --text-primary: #2c2420;
-            --text-secondary: #4a403a;
-            --text-muted: #756a64;
-            --accent: #2c4c3b;
-            --accent-hover: #1e3629;
-            --border: #ebe6de;
-            --border-accent: #2c4c3b;
-            --shadow: 0 1px 2px rgba(44, 76, 59, 0.06);
-            --shadow-hover: 0 4px 12px rgba(44, 76, 59, 0.12);
-            --radius: 6px;
-        }
-
-        [data-theme="graphite"] {
-            --font-heading: 'Raleway', sans-serif;
-            --font-body: 'Roboto', sans-serif;
-            --bg-primary: #f8f9fa;
-            --bg-secondary: #ffffff;
-            --bg-accent: #eff1f3;
-            --text-primary: #212529;
-            --text-secondary: #495057;
-            --text-muted: #868e96;
-            --accent: #495057;
-            --accent-hover: #343a40;
-            --border: #dee2e6;
-            --border-accent: #495057;
-            --shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-            --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.1);
-            --radius: 2px;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: var(--font-body);
-            line-height: 1.7;
-            color: var(--text-primary);
-            background-color: var(--bg-primary);
-            min-height: 100vh;
-            transition: background-color var(--transition), color var(--transition);
-        }
-
-        .page-wrapper {
-            max-width: 680px;
-            margin: 0 auto;
-            padding: 60px 24px 80px;
-        }
-
-        /* Scroll-triggered fade-in animation */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Theme Selector */
-        .theme-selector {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 100;
-            display: none;
-            /* Hidden by default for public site */
-        }
-
-        .theme-toggle {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 10px 14px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-family: var(--font-body);
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-            box-shadow: var(--shadow);
-            transition: all var(--transition);
-        }
-
-        .theme-toggle:hover {
-            box-shadow: var(--shadow-hover);
-            border-color: var(--accent);
-        }
-
-        .theme-toggle svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        .theme-dropdown {
-            position: absolute;
-            top: calc(100% + 8px);
-            right: 0;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-hover);
-            min-width: 160px;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(-8px);
-            transition: all var(--transition);
-        }
-
-        .theme-dropdown.open {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        .theme-option {
-            display: block;
-            width: 100%;
-            padding: 10px 16px;
-            border: none;
-            background: none;
-            text-align: left;
-            cursor: pointer;
-            font-family: var(--font-body);
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            transition: all var(--transition);
-        }
-
-        .theme-option:first-child {
-            border-radius: var(--radius) var(--radius) 0 0;
-        }
-
-        .theme-option:last-child {
-            border-radius: 0 0 var(--radius) var(--radius);
-        }
-
-        .theme-option:hover {
-            background: var(--bg-accent);
-            color: var(--accent);
-        }
-
-        .theme-option.active {
-            color: var(--accent);
-            font-weight: 500;
-        }
-
-        /* Profile Section */
-        .profile-section {
-            text-align: center;
-            margin-bottom: 48px;
-        }
-
-        .profile-photo {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            object-fit: cover;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            margin-bottom: 8px;
-        }
-
-        .name {
-            font-family: var(--font-heading);
-            font-size: 2.5rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 8px;
-            letter-spacing: -0.02em;
-        }
-
-        /* Credentials Section */
-        .credentials {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px 20px;
-            margin-top: 16px;
-        }
-
-        .credential-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .credential-item svg {
-            width: 14px;
-            height: 14px;
-            opacity: 0.7;
-        }
-
-        .credential-divider {
-            width: 1px;
-            height: 14px;
-            background: var(--border);
-        }
-
-        /* Social icons inline with credentials */
-        .social-divider {
-            width: 1px;
-            height: 14px;
-            background: var(--border);
-            margin: 0 4px;
-        }
-
-        /* Generic Text Link */
-        .text-link {
-            color: #0056b3;
-            text-decoration: none;
-            border-bottom: 1px solid transparent;
-            transition: all var(--transition);
-        }
-
-        .text-link:hover {
-            border-bottom-color: #0056b3;
-            color: #004494;
-        }
-
-        /* Social Links - inline with credentials */
-        .social-links {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .social-link {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            background: var(--bg-secondary);
-            transition: all var(--transition);
-            text-decoration: none;
-        }
-
-        .social-link:hover {
-            color: var(--accent);
-            border-color: var(--accent);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .email-button {
-            cursor: pointer;
-            border: 1px solid var(--border);
-            background: var(--bg-secondary);
-            transition: all var(--transition);
-        }
-
-        .email-button:hover {
-            color: var(--accent);
-            border-color: var(--accent);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .social-link svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        /* Section Styles */
-        .section {
-            margin-bottom: 40px;
-        }
-
-        .section-title {
-            font-family: var(--font-heading);
-            font-size: 1.35rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 16px;
-            padding-bottom: 0;
-            border-bottom: none;
-            letter-spacing: -0.01em;
-            display: inline-block;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -6px;
-            left: 0;
-            width: 100%;
-            height: 1px;
-            background: var(--accent);
-        }
-
-        .section>.section-title {
-            display: block;
-            margin-bottom: 20px;
-        }
-
-        /* Introduction */
-        .introduction p {
-            font-size: 1rem;
-            line-height: 1.8;
-            color: var(--text-secondary);
-        }
-
-        .about-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .about-list li {
-            position: relative;
-            padding-left: 20px;
-            margin-bottom: 10px;
-            font-size: 1rem;
-            line-height: 1.7;
-            color: var(--text-secondary);
-        }
-
-        .about-list li::before {
-            content: "•";
-            position: absolute;
-            left: 0;
-            color: var(--accent);
-            font-weight: bold;
-        }
-
-        /* Publications */
-        .publication-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-        }
-
-        .publication-item {
-            padding: 20px 0;
-            border-bottom: 1px solid var(--border);
-            transition: all var(--transition);
-        }
-
-        .publication-item:first-child {
-            padding-top: 0;
-        }
-
-        .publication-item:last-child {
-            border-bottom: none;
-        }
-
-        .publication-title {
-            color: var(--text-primary);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 1rem;
-            line-height: 1.6;
-            display: inline-flex;
-            align-items: flex-start;
-            gap: 6px;
-            transition: color var(--transition);
-        }
-
-        .publication-title:hover {
-            color: #0056b3;
-        }
-
-        .publication-title svg {
-            width: 14px;
-            height: 14px;
-            flex-shrink: 0;
-            margin-top: 4px;
-            opacity: 0.4;
-            transition: opacity var(--transition);
-        }
-
-        .publication-title:hover svg {
-            opacity: 0.8;
-        }
-
-        .publication-meta {
-            display: block;
-            margin-top: 4px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-style: italic;
-        }
-
-        /* Scholar Link */
-        .scholar-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 20px;
-            color: #0056b3;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9rem;
-            padding: 10px 18px;
-            border: 1px solid #0056b3;
-            border-radius: var(--radius);
-            transition: all var(--transition);
-        }
-
-        .scholar-link:hover {
-            background-color: #0056b3;
-            color: white;
-        }
-
-        .scholar-link svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        /* Other Work Section */
-        .other-work-item {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-            margin: 0;
-        }
-
-        /* Responsive */
-        @media (max-width: 600px) {
-            .page-wrapper {
-                padding: 24px 20px 40px;
-            }
-
-            .theme-selector {
-                top: 12px;
-                right: 12px;
-            }
-
-            .theme-toggle span {
-                display: none;
-            }
-
-            .theme-toggle {
-                padding: 10px;
-            }
-
-            .profile-section {
-                margin-bottom: 12px;
-            }
-
-            .profile-photo {
-                width: 140px;
-                height: 140px;
-                margin-bottom: 12px;
-            }
-
-            .name {
-                font-size: 1.75rem;
-                margin-bottom: 6px;
-            }
-
-            /* Keep credentials and icons in same row on mobile */
-            .credentials {
-                flex-direction: row;
-                flex-wrap: wrap;
-                justify-content: center;
-                align-items: center;
-                gap: 4px 12px;
-                margin-top: 10px;
-            }
-
-            .credential-item {
-                justify-content: center;
-                font-size: 0.8rem;
-            }
-
-            .credential-divider {
-                display: none;
-            }
-
-            .social-divider {
-                display: none;
-            }
-
-            /* Inline icons on mobile */
-            .social-links {
-                gap: 8px;
-            }
-
-            .social-link {
-                width: 28px;
-                height: 28px;
-                border: none;
-                background: transparent;
-            }
-
-            .social-link svg {
-                width: 16px;
-                height: 16px;
-            }
-
-            /* Tighter section spacing */
-            .section {
-                margin-bottom: 28px;
-            }
-
-            .section-title {
-                font-size: 1.25rem;
-                margin-bottom: 12px;
-                padding-bottom: 8px;
-            }
-
-            .introduction p {
-                font-size: 0.9rem;
-            }
-
-            /* Compact bullets */
-            .about-list li {
-                font-size: 0.9rem;
-                line-height: 1.5;
-                margin-bottom: 6px;
-                padding-left: 16px;
-            }
-
-            /* Tighter publications */
-            .publication-item {
-                padding: 12px 0;
-            }
-
-            .publication-title {
-                font-size: 0.9rem;
-                line-height: 1.5;
-            }
-
-            .publication-meta {
-                font-size: 0.8rem;
-                margin-top: 2px;
-            }
-
-            .scholar-link {
-                width: 100%;
-                justify-content: center;
-                margin-top: 16px;
-                padding: 8px 16px;
-                font-size: 0.85rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>David Wu, MD, PhD</title>
+<meta name="description" content="David Wu, MD, PhD - Dermatology Resident at Harvard, UCSF MD-PhD, researcher in clinical AI and medical decision-making.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  img, video { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  :root { --ink: #16181c; --ink2: #5d636d; --muted: #6b717b; --line: #e6e8ec; --link: #1f4fd1; --serif: 'Newsreader', Georgia, serif; }
+  body { background: #fff; color: var(--ink); font-family: 'Manrope', system-ui, sans-serif; font-size: 17px; line-height: 1.6; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; height: 84px; border-bottom: 1px solid var(--line); font-size: 15px; }
+  nav b { font-weight: 600; }
+  .icons { display: flex; gap: 16px; align-items: center; color: var(--ink2); }
+  .icons a, .icons button { display: inline-flex; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .icons a:hover, .icons button:hover { color: var(--ink); }
+  .icons svg { width: 18px; height: 18px; }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+
+  .hero { display: grid; grid-template-columns: 250px 1fr; grid-template-rows: auto 1fr; gap: 0 56px; align-items: start; padding: 72px 0 88px; }
+  .pcol { grid-column: 1; grid-row: 1 / 3; }
+  .pcol img { width: 250px; height: 272px; border-radius: 14px; object-fit: cover; object-position: 50% 20%; }
+  .aff { list-style: none; margin-top: 18px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+  .aff li { padding: 5px 0; border-top: 1px solid var(--line); }
+  .aff li:last-child { border-bottom: 1px solid var(--line); }
+  .idt { grid-column: 2; grid-row: 1; padding-bottom: 24px; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; }
+  .tagline { font-family: var(--serif); font-size: 23px; line-height: 1.35; margin: 14px 0 4px; max-width: 780px; letter-spacing: -0.005em; }
+  .creds { margin-top: 14px; font-size: 18px; color: var(--ink2); }
+  .creds .sep { color: #b8bdc6; margin: 0 12px; }
+  .about-list { grid-column: 2; grid-row: 2; list-style: none; }
+  .about-list li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 16px; }
+  .about-list a, .row h3 a:hover, .more a, .plain a { color: var(--link); }
+
+  h2 { font-family: var(--serif); font-weight: 400; font-size: 32px; letter-spacing: -0.01em; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
+  section.list { padding-bottom: 72px; }
+  .row { display: grid; grid-template-columns: 240px 1fr; gap: 36px; padding: 28px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .thumb { position: relative; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: #f1f3f6; border: 1px solid var(--line); }
+  .thumb img, .thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .thumb video { opacity: 0; transition: opacity .25s ease; }
+  .row:hover .thumb video.ready { opacity: 1; }
+  .thumb .cue { position: absolute; right: 8px; bottom: 8px; background: rgba(22,24,28,.72); color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 999px; transition: opacity .2s; }
+  .row:hover .thumb .cue { opacity: 0; }
+  .thumb.has-vid { cursor: zoom-in; }
+  .row h3 { font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.35; letter-spacing: -0.005em; }
+  .pubs .row { grid-template-columns: 1fr; padding: 22px 0; }
+  .pubs .row h3 { font-weight: 400; font-size: 22px; letter-spacing: 0; }
+  .row .by { color: var(--ink2); margin-top: 4px; font-size: 16px; }
+  .row p { color: var(--ink2); margin-top: 6px; font-size: 16px; max-width: 620px; }
+  .row .links { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 10px; font-size: 15px; font-weight: 500; color: var(--link); }
+  .row .links span { color: var(--ink2); font-weight: 400; }
+  .more { padding-top: 20px; font-size: 16px; }
+  .plain { padding-bottom: 64px; }
+  .plain h2 { margin-bottom: 20px; }
+  .plain p { color: var(--ink2); max-width: 760px; }
+  .plain:last-of-type { padding-bottom: 88px; }
+  footer { border-top: 1px solid var(--line); padding: 32px 0 40px; font-size: 15px; color: var(--ink2); display: flex; justify-content: space-between; align-items: center; }
+
+  .viewer { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: min(1280px, 92vw); margin: auto; overflow: visible; }
+  .viewer::backdrop { background: rgba(14,18,24,.82); }
+  .viewer video { width: 100%; border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.45); background: #000; }
+  .viewer .live { display: none; width: 100%; aspect-ratio: 2 / 1; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45);
+    font-family: "SF Pro Display", "SF Pro Text", -apple-system, system-ui, sans-serif;
+    --mc-ink: #080c39; --mc-surface: #ffffff; --mc-muted: #52525b; --mc-line: #e2e6ec; --mc-line-strong: #d4d4d8; --mc-accent: #033ddc; --mc-accent-bg: #ebf0fc; }
+  .viewer.is-live .live { display: block; }
+  .viewer.is-live video { display: none; }
+  .viewer .vtop { display: flex; justify-content: space-between; align-items: center; color: #fff; padding: 0 2px 12px; font-size: 18px; }
+  .viewer button { font: inherit; font-size: 15px; color: #fff; background: rgba(255,255,255,.14); border: 0; border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+  .viewer button:hover { background: rgba(255,255,255,.24); }
+  .viewer button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+  @media (max-width: 860px) {
+    .wrap { padding: 0 20px; }
+    .hero { display: block; padding: 40px 0 56px; }
+    .pcol { display: flex; gap: 20px; align-items: flex-start; margin-bottom: 24px; }
+    .pcol img { width: 140px; height: 152px; flex: none; }
+    .aff { margin-top: 0; font-size: 13.5px; }
+    h1 { font-size: 38px; }
+    .tagline { font-size: 20px; }
+    .row { grid-template-columns: 1fr; gap: 16px; }
+    .thumb { max-width: 480px; }
+    footer { flex-direction: column; gap: 12px; align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) { .thumb video { display: none; } .thumb .cue { display: none; } }
+</style>
 </head>
-
 <body>
-    <!-- Theme Selector -->
-    <div class="theme-selector">
-        <button class="theme-toggle" id="themeToggle" aria-label="Select theme">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
-            </svg>
-            <span>Theme</span>
-        </button>
-        <div class="theme-dropdown" id="themeDropdown">
-            <button class="theme-option active" data-theme="classic">Classic</button>
-            <button class="theme-option" data-theme="modern">Modern</button>
-            <button class="theme-option" data-theme="warm">Warm</button>
-            <button class="theme-option" data-theme="minimal">Minimal</button>
-            <button class="theme-option" data-theme="sage">Sage</button>
-            <button class="theme-option" data-theme="rose">Rose</button>
-            <button class="theme-option" data-theme="ocean">Ocean</button>
-            <button class="theme-option" data-theme="lavender">Lavender</button>
-            <button class="theme-option" data-theme="sand">Sand</button>
-            <button class="theme-option" data-theme="luxe">Luxe</button>
-            <button class="theme-option" data-theme="alpine">Alpine</button>
-            <button class="theme-option" data-theme="ivory">Ivory</button>
-            <button class="theme-option" data-theme="graphite">Graphite</button>
-        </div>
+<div class="wrap">
+  <nav><b>David Wu, MD, PhD</b><div class="icons">
+    <button type="button" class="email-link" aria-label="Email" title="Email"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></button>
+    <a href="https://www.linkedin.com/in/david-wu-md-phd/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  </div></nav>
+
+  <section class="hero">
+    <div class="pcol">
+      <img src="images/photo.jpg" alt="David Wu, MD, PhD">
+      <ul class="aff">
+        <li>Harvard Medical School</li>
+        <li>Mass General Brigham</li>
+        <li>Beth Israel Lahey Health</li>
+        <li>Boston Children's Hospital</li>
+        <li>Dana-Farber Cancer Institute</li>
+      </ul>
     </div>
-
-    <div class="page-wrapper">
-        <!-- Profile Section -->
-        <section class="profile-section fade-in">
-            <img src="images/photo.jpg" alt="David Wu, MD, PhD" class="profile-photo">
-            <h1 class="name">David Wu, MD, PhD</h1>
-            <div class="credentials">
-                <div class="credential-item">Harvard Dermatology</div>
-                <div class="credential-divider"></div>
-                <div class="credential-item">UCSF MD-PhD</div>
-                <div class="social-divider"></div>
-                <div class="social-links">
-                    <button class="social-link email-button" aria-label="Email" title="Email">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                            stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                        </svg>
-                    </button>
-                    <a href="https://www.linkedin.com/in/david-wu-md-phd/" class="social-link" target="_blank"
-                        rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section class="section introduction fade-in">
-            <h2 class="section-title">About</h2>
-            <ul class="about-list">
-                <li>Resident physician, Harvard Combined Dermatology Program</li>
-                <li>Clinical AI Evaluation Lead, <a href="https://arise-ai.org/" target="_blank"
-                        rel="noopener noreferrer" class="text-link">ARISE AI</a></li>
-                <li>MD-PhD work: genomic screens, CRISPR epigenome editing, single-cell transcriptomics</li>
-                <li>Current research: clinical informatics, safety and alignment in medical AI</li>
-                <li>Creator of the <a href="https://bench.arise-ai.org" target="_blank" rel="noopener noreferrer"
-                        class="text-link">First, do NOHARM medical AI benchmark</a></li>
-            </ul>
-        </section>
-
-        <!-- Publications Section -->
-        <section class="section publications fade-in">
-            <h2 class="section-title">Selected Publications & Preprints</h2>
-            <div class="publication-list">
-                <div class="publication-item">
-                    <a href="https://arxiv.org/abs/2512.01241" class="publication-title" target="_blank"
-                        rel="noopener noreferrer">
-                        First, do NOHARM: towards clinically safe large language models
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                            stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                        </svg>
-                    </a>
-                    <span class="publication-meta">Wu et al. arXiv, 2025</span>
-                </div>
-                <div class="publication-item">
-                    <a href="https://www.science.org/doi/abs/10.1126/sciimmunol.adi2848" class="publication-title"
-                        target="_blank" rel="noopener noreferrer">
-                        A single-cell atlas of IL-23 inhibition in cutaneous psoriasis distinguishes clinical response
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                            stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                        </svg>
-                    </a>
-                    <span class="publication-meta">Wu et al. Science Immunology, 2024</span>
-                </div>
-                <div class="publication-item">
-                    <a href="https://www.cell.com/cell-genomics/fulltext/S2666-979X(22)00122-7"
-                        class="publication-title" target="_blank" rel="noopener noreferrer">
-                        Dual genome-wide coding and lncRNA screens in neural induction of induced pluripotent stem cells
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                            stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                        </svg>
-                    </a>
-                    <span class="publication-meta">Wu et al. Cell Genomics, 2022</span>
-                </div>
-            </div>
-            <a href="https://scholar.google.com/citations?hl=en&user=9KK66zcAAAAJ&view_op=list_works&sortby=pubdate"
-                class="scholar-link" target="_blank" rel="noopener noreferrer">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                    stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-                Full Publication List on Google Scholar
-            </a>
-        </section>
-
-        <section class="section introduction fade-in">
-            <h2 class="section-title">Consulting</h2>
-            <p>Available for data analysis and AI evaluation consulting. For inquiries, use the email button above.</p>
-        </section>
-
-        <!-- Other Work Section -->
-        <section class="section other-work fade-in">
-            <h2 class="section-title">Other Work</h2>
-            <p class="other-work-item">
-                <a href="https://davidwuphoto.com" class="text-link" target="_blank" rel="noopener noreferrer">Portrait
-                    Photography</a>
-            </p>
-        </section>
+    <div class="idt">
+      <h1>David Wu, MD, PhD</h1>
+      <p class="tagline">I'm a physician-scientist trained in genomic data science and molecular biology, now working on the safety, capability, and human values alignment of clinical AI.</p>
+      <div class="creds">UCSF MD-PhD<span class="sep" aria-label="then">&rarr;</span>Harvard Dermatology</div>
     </div>
+    <ul class="about-list">
+      <li>Senior Resident Physician, Harvard Combined Dermatology Program</li>
+      <li>Clinical AI Evaluation Lead, <a href="https://arise-ai.org/" target="_blank" rel="noopener noreferrer">AI Research in Science Evaluation (ARISE) Network</a></li>
+      <li>Co-lead of the <a href="https://arise-ai.org/mast/technical" target="_blank" rel="noopener noreferrer">Medical AI Superintelligence Test (MAST) Project</a></li>
+      <li>MD-PhD work: <a href="https://www.cell.com/cell-genomics/fulltext/S2666-979X(22)00122-7" target="_blank" rel="noopener noreferrer">genomic screens</a> and <a href="https://www.science.org/doi/abs/10.1126/sciimmunol.adi2848" target="_blank" rel="noopener noreferrer">single-cell transcriptomics</a></li>
+      <li>Current research: clinical informatics, safety and alignment in medical AI</li>
+      <li>Creator of the <a href="https://bench.arise-ai.org" target="_blank" rel="noopener noreferrer">First, Do NOHARM medical AI benchmark and framework</a></li>
+    </ul>
+  </section>
 
-    <script>
-        const themeToggle = document.getElementById('themeToggle');
-        const themeDropdown = document.getElementById('themeDropdown');
-        const themeOptions = document.querySelectorAll('.theme-option');
+  <section class="list">
+    <h2>Projects</h2>
+    <div class="row">
+      <div class="thumb"><img src="images/projects/mast.jpg" alt="MAST leaderboard" loading="lazy"></div>
+      <div><h3><a href="https://arise-ai.org/mast/technical" target="_blank" rel="noopener noreferrer">First, Do NOHARM and the Medical AI Superintelligence Test (MAST) project</a></h3>
+        <p>Benchmarks for clinical safety and reasoning in medical AI models, with a public leaderboard.</p>
+        <div class="links"><a href="https://arise-ai.org/mast/technical" target="_blank" rel="noopener noreferrer">Leaderboard</a><a href="https://arxiv.org/abs/2512.01241" target="_blank" rel="noopener noreferrer">Paper</a></div></div>
+    </div>
+    <div class="row">
+      <div class="thumb" data-live="arisekit"><img src="images/projects/arisekit.jpg" alt="ARISEKit" loading="lazy"><video data-src="media/arisekit.mp4" muted loop playsinline preload="none"></video><span class="cue">Trailer</span></div>
+      <div><h3><a href="https://arisenetwork.github.io/arisekit/" target="_blank" rel="noopener noreferrer">NOHARMKit / ARISEKit</a></h3>
+        <p>A toolkit for designing and building medical AI benchmarks grounded in clinical frameworks.</p>
+        <div class="links"><a href="https://arisenetwork.github.io/arisekit/" target="_blank" rel="noopener noreferrer">Explore the kit</a></div></div>
+    </div>
+    <div class="row">
+      <div class="thumb"><img src="images/projects/caviar.jpg" alt="CAVIAR" loading="lazy"><video data-src="media/caviar.mp4" muted loop playsinline preload="none"></video><span class="cue">Trailer</span></div>
+      <div><h3>CAVIAR: Clinical AI Virtual Interface to Assess Reasoning</h3>
+        <p>A virtual interactive simulation environment for clinical reasoning.</p>
+        <div class="links"><span>Just accepted, link coming soon</span></div></div>
+    </div>
+    <div class="row">
+      <div class="thumb"><img src="images/projects/scribestick.jpg" alt="ScribeStick" loading="lazy"><video data-src="media/scribestick.mp4" muted loop playsinline preload="none"></video><span class="cue">Trailer</span></div>
+      <div><h3>ScribeStick</h3>
+        <p>A private clinical scribe on local models with live decision support. A USB stick types the approved note into any EHR.</p>
+        <div class="links"><span>Open-source release coming soon</span></div></div>
+    </div>
+    <div class="row">
+      <div class="thumb"><img src="images/projects/resonatemd.jpg" alt="ResonateMD conversation screen" loading="lazy"></div>
+      <div><h3>ResonateMD</h3>
+        <p>A clinical voice agent platform for shared decision-making and value elicitation in clinical encounters.</p></div>
+    </div>
+  </section>
 
-        // Logic to show theme selector ONLY on local dev (not public site)
-        const hostname = window.location.hostname;
-        if (hostname !== 'davidwumdphd.github.io' && hostname !== 'davidwumdphd.com') {
-            document.querySelector('.theme-selector').style.display = 'block';
-        }
+  <section class="list pubs">
+    <h2>Selected Publications &amp; Preprints</h2>
+    <div class="row">
+      <div><h3><a href="https://arxiv.org/abs/2512.01241" target="_blank" rel="noopener noreferrer">First, do NOHARM: a medical safety benchmark and randomized study of physician and AI teaming on clinical consultations</a></h3><div class="by">Wu et al. arXiv, 2025</div></div>
+    </div>
+    <div class="row">
+      <div><h3><a href="https://www.science.org/doi/abs/10.1126/sciimmunol.adi2848" target="_blank" rel="noopener noreferrer">A single-cell atlas of IL-23 inhibition in cutaneous psoriasis distinguishes clinical response</a></h3><div class="by">Wu et al. Science Immunology, 2024</div></div>
+    </div>
+    <div class="row">
+      <div><h3><a href="https://www.cell.com/cell-genomics/fulltext/S2666-979X(22)00122-7" target="_blank" rel="noopener noreferrer">Dual genome-wide coding and lncRNA screens in neural induction of induced pluripotent stem cells</a></h3><div class="by">Wu et al. Cell Genomics, 2022</div></div>
+    </div>
+    <div class="more"><a href="https://scholar.google.com/citations?hl=en&amp;user=9KK66zcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener noreferrer">Full Publication List on Google Scholar</a></div>
+  </section>
 
-        // Load saved theme
-        const savedTheme = localStorage.getItem('theme') || 'classic';
-        if (savedTheme !== 'classic') {
-            document.documentElement.setAttribute('data-theme', savedTheme);
-        }
+  <section class="plain">
+    <h2>Consulting</h2>
+    <p>I provide consulting services in evaluation science, safety and alignment frameworks, and data science in medical AI. My clients include frontier labs, clinical AI startups, and educational foundations. Clients also include university research labs. For inquiries, please <a href="#" class="email-link">email me</a>.</p>
+  </section>
+  <section class="plain">
+    <h2>Other Work</h2>
+    <p>In my spare time, I enjoy professional portrait photography. See my portfolio <a href="https://davidwuphoto.com" target="_blank" rel="noopener noreferrer">here</a>.</p>
+  </section>
 
-        // Correctly set initial active state (clearing default HTML state if needed)
-        themeOptions.forEach(opt => {
-            opt.classList.remove('active');
-            if (opt.dataset.theme === savedTheme) {
-                opt.classList.add('active');
-            }
-        });
+  <footer><span>David Wu, MD, PhD</span><div class="icons">
+    <button type="button" class="email-link" aria-label="Email" title="Email"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></button>
+    <a href="https://www.linkedin.com/in/david-wu-md-phd/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  </div></footer>
+</div>
 
-        // Toggle dropdown
-        themeToggle.addEventListener('click', (e) => {
-            e.stopPropagation();
-            themeDropdown.classList.toggle('open');
-        });
+<dialog class="viewer" aria-label="Trailer">
+  <div class="vtop"><span class="vtitle"></span><button type="button">Close</button></div>
+  <video controls loop playsinline muted></video>
+  <div class="live"></div>
+</dialog>
 
-        // Close dropdown when clicking outside
-        document.addEventListener('click', () => {
-            themeDropdown.classList.remove('open');
-        });
+<script>
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest(".email-link");
+  if (!a) return;
+  e.preventDefault();
+  const user = "dwu", domain = "mgh.harvard.edu";
+  window.location.href = "mailto:" + user + "@" + domain;
+});
 
-        // Theme selection
-        themeOptions.forEach(option => {
-            option.addEventListener('click', () => {
-                const theme = option.dataset.theme;
+const viewer = document.querySelector("dialog.viewer");
+const vv = viewer.querySelector("video");
+const liveHost = viewer.querySelector(".live");
+let liveRoot = null;
+let trailerLoad = null;
+function loadTrailer() {
+  if (!trailerLoad) trailerLoad = new Promise((resolve, reject) => {
+    const css = document.createElement("link");
+    css.rel = "stylesheet"; css.href = "assets/arisekit-trailer.css";
+    document.head.appendChild(css);
+    const js = document.createElement("script");
+    js.src = "assets/arisekit-trailer.js"; js.onload = resolve; js.onerror = reject;
+    document.head.appendChild(js);
+  });
+  return trailerLoad;
+}
+viewer.querySelector("button").addEventListener("click", () => viewer.close());
+viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+viewer.addEventListener("close", () => {
+  vv.pause(); vv.removeAttribute("src"); vv.load();
+  if (liveRoot) { liveRoot.unmount(); liveRoot = null; }
+  viewer.classList.remove("is-live");
+});
 
-                // Update active state
-                themeOptions.forEach(opt => opt.classList.remove('active'));
-                option.classList.add('active');
+document.querySelectorAll(".thumb video").forEach(v => {
+  const thumb = v.closest(".thumb");
+  const row = v.closest(".row");
+  const name = row.querySelector("h3").textContent.trim();
+  v.addEventListener("canplay", () => v.classList.add("ready"), { once: true });
+  row.addEventListener("mouseenter", () => {
+    if (!v.src) v.src = v.dataset.src;
+    v.currentTime = 0; v.play().catch(() => {});
+  });
+  row.addEventListener("mouseleave", () => v.pause());
 
-                // Apply theme
-                if (theme === 'classic') {
-                    document.documentElement.removeAttribute('data-theme');
-                } else {
-                    document.documentElement.setAttribute('data-theme', theme);
-                }
-
-                // Save preference
-                localStorage.setItem('theme', theme);
-
-                // Close dropdown
-                themeDropdown.classList.remove('open');
-            });
-        });
-
-        // Email button functionality - obfuscated to prevent spam harvesting
-        const emailButton = document.querySelector('.email-button');
-        if (emailButton) {
-            emailButton.addEventListener('click', function(e) {
-                e.preventDefault();
-                // Construct email address dynamically to avoid harvesting
-                const user = 'dwu';
-                const domain = 'mgh.harvard.edu';
-                const emailAddress = user + '@' + domain;
-                window.location.href = 'mailto:' + emailAddress;
-            });
-        }
-
-        // Scroll-triggered fade-in animation
-        const fadeElements = document.querySelectorAll('.fade-in');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.05, rootMargin: '100px 0px 0px 0px' });
-
-        fadeElements.forEach(el => observer.observe(el));
-    </script>
+  thumb.classList.add("has-vid");
+  thumb.tabIndex = 0;
+  thumb.setAttribute("role", "button");
+  thumb.setAttribute("aria-label", "Play the " + name + " trailer");
+  const open = async () => {
+    viewer.querySelector(".vtitle").textContent = name;
+    if (thumb.dataset.live === "arisekit") {
+      viewer.classList.add("is-live");
+      viewer.showModal();
+      await loadTrailer();
+      if (viewer.open && !liveRoot) liveRoot = window.mountArisekitTrailer(liveHost);
+      return;
+    }
+    vv.src = v.dataset.src;
+    viewer.showModal();
+    vv.play().catch(() => {});
+  };
+  thumb.addEventListener("click", open);
+  thumb.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+});
+</script>
 </body>
-
 </html>
