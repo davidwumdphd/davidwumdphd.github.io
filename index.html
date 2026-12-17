@@ -47,9 +47,8 @@
   .thumb { position: relative; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: #f1f3f6; border: 1px solid var(--line); }
   .thumb img, .thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
   .thumb video { opacity: 0; transition: opacity .25s ease; }
-  .row:hover .thumb video.ready { opacity: 1; }
+  .thumb video.ready { opacity: 1; }
   .thumb .cue { position: absolute; right: 8px; bottom: 8px; background: rgba(22,24,28,.72); color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 999px; transition: opacity .2s; }
-  .row:hover .thumb .cue { opacity: 0; }
   .thumb.has-vid { cursor: zoom-in; }
   .row h3 { font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.35; letter-spacing: -0.005em; }
   .pubs .row { grid-template-columns: 1fr; padding: 22px 0; }
@@ -227,16 +226,21 @@ viewer.addEventListener("close", () => {
   viewer.classList.remove("is-live");
 });
 
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const inView = new IntersectionObserver(entries => {
+  for (const { target: v, isIntersecting } of entries) {
+    if (isIntersecting && !reduceMotion) {
+      if (!v.src) v.src = v.dataset.src;
+      v.play().catch(() => {});
+    } else v.pause();
+  }
+}, { rootMargin: "200px 0px" });
 document.querySelectorAll(".thumb video").forEach(v => {
   const thumb = v.closest(".thumb");
   const row = v.closest(".row");
   const name = row.querySelector("h3").textContent.trim();
-  v.addEventListener("canplay", () => v.classList.add("ready"), { once: true });
-  row.addEventListener("mouseenter", () => {
-    if (!v.src) v.src = v.dataset.src;
-    v.currentTime = 0; v.play().catch(() => {});
-  });
-  row.addEventListener("mouseleave", () => v.pause());
+  v.addEventListener("playing", () => v.classList.add("ready"), { once: true });
+  inView.observe(v);
 
   thumb.classList.add("has-vid");
   thumb.tabIndex = 0;
