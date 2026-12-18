@@ -31,7 +31,7 @@
   .icons svg { width: 18px; height: 18px; }
   :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
 
-  .hero { display: grid; grid-template-columns: 250px 1fr; grid-template-rows: auto 1fr; gap: 0 56px; align-items: start; padding: 72px 0 88px; }
+  .hero { display: grid; grid-template-columns: 250px 1fr; grid-template-rows: auto auto 1fr; gap: 0 56px; align-items: start; padding: 72px 0 88px; }
   .pcol { grid-column: 1; grid-row: 1 / 3; }
   .pcol img { width: 250px; height: 272px; border-radius: 14px; object-fit: cover; object-position: 50% 20%; }
   .aff { list-style: none; margin-top: 18px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
@@ -41,6 +41,7 @@
   h1 { font-family: var(--serif); font-weight: 400; font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; }
   .tagline { font-family: var(--serif); font-size: 23px; line-height: 1.35; margin: 14px 0 4px; max-width: 780px; letter-spacing: -0.005em; }
   .creds { margin-top: 14px; font-size: 18px; color: var(--ink2); }
+  .lead { grid-column: 2; margin: 22px 0 0; padding-top: 20px; border-top: 1px solid var(--ink); font-family: var(--serif); font-size: 21px; line-height: 1.45; max-width: 780px; letter-spacing: -0.005em; }
   .creds .sep { color: #b8bdc6; margin: 0 12px; }
   .about-list { grid-column: 2; grid-row: 2; list-style: none; }
   .about-list li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 16px; }
@@ -95,6 +96,7 @@
     .aff { margin-top: 0; font-size: 13.5px; }
     h1 { font-size: 38px; }
     .tagline { font-size: 20px; }
+    .lead { font-size: 19px; }
     .row { grid-template-columns: 1fr; gap: 16px; }
     .thumb { max-width: 480px; }
     footer { flex-direction: column; gap: 12px; align-items: flex-start; }
@@ -132,8 +134,8 @@
       <li>Co-lead of the <a href="https://arise-ai.org/mast/technical" target="_blank" rel="noopener noreferrer">Medical AI Superintelligence Test (MAST) Project</a></li>
       <li>PhD work: developed novel <a href="https://www.cell.com/cell-genomics/fulltext/S2666-979X(22)00122-7" target="_blank" rel="noopener noreferrer">genome-wide CRISPR screening platforms</a> and <a href="https://www.science.org/doi/abs/10.1126/sciimmunol.adi2848" target="_blank" rel="noopener noreferrer">single-cell and spatial transcriptomic approaches</a> to understand human skin disease</li>
       <li>Current research: clinical informatics, safety and alignment in medical AI</li>
-      <li>Creator of the <a href="https://arise-ai.org/mast/technical" target="_blank" rel="noopener noreferrer">First, Do NOHARM medical AI benchmark and framework</a></li>
     </ul>
+    <p class="lead">I created the <a href="https://arxiv.org/abs/2512.01241" target="_blank" rel="noopener noreferrer">NOHARM framework</a> for evaluating the safety of medical AI and led the research that introduced it, including a randomized study of AI and physician teaming. Its methods are now used by frontier AI labs, clinical AI companies, and government entities to make medical AI safer.</p>
   </section>
 
   <section class="list">
